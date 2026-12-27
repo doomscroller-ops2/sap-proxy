@@ -1,0 +1,48 @@
+name: 'sap runner'
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check | step0 | step1'
+        required: true
+        default: 'check'
+      number:
+        description: 'controlled mobile for OTP'
+        required: false
+        default: '7898005957'
+      otp:
+        description: 'OTP code (step1)'
+        required: false
+        default: ''
+      state_b64:
+        description: 'base64 state from step0 (step1)'
+        required: false
+        default: ''
+      batch_n:
+        description: 'accounts for step0batch'
+        required: false
+        default: '10'
+      number2:
+        description: 'second controlled mobile'
+        required: false
+        default: '9669005759'
+      codes:
+        description: 'comma-separated OTP codes (step1batch)'
+        required: false
+        default: ''
+jobs:
+  sap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: sap runner ${{ inputs.mode }}
+        run: node sap-runner.mjs
+        env:
+          MODE: ${{ inputs.mode }}
+          SAP_NUMBER: ${{ inputs.number }}
+          OTP: ${{ inputs.otp }}
+          STATE_B64: ${{ inputs.state_b64 }}
+          BATCH_N: ${{ inputs.batch_n }}
+          NUMBER2: ${{ inputs.number2 }}
+          CODES: ${{ inputs.codes }}
